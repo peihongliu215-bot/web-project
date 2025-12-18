@@ -113,3 +113,51 @@ footer {
     color: white;
     margin-top: 3rem;
 }
+/* Article cards */
+.article-card h4 a {
+    color: #4a90e2;
+    text-decoration: none;
+}
+
+.article-card h4 a:hover {
+    text-decoration: underline;
+}
+
+/* Article detail page */
+#article-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 8px;
+}
+
+.article-meta {
+    color: #666;
+    margin: 1rem 0 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #eee;
+}
+
+.article-meta span {
+    margin-right: 1rem;
+}
+
+#article-body p {
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.8rem 1.5rem;
+    background: #4a90e2;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.back-link:hover {
+    background: #357abd;
+}

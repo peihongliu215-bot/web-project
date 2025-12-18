@@ -1,24 +1,30 @@
 async function loadArticles() {
     try {
         const response = await fetch('data/articles.json');
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
         const articles = await response.json();
-        // Display the latest 3 articles
-        displayArticles(articles.slice(0, 3));
+        
+        // 首页显示3篇
+        const homeGrid = document.getElementById('articles-grid');
+        if (homeGrid) {
+            displayArticles(articles.slice(0, 3), homeGrid);
+        }
+        
+        // 文章列表页显示全部
+        const allGrid = document.getElementById('all-articles-grid');
+        if (allGrid) {
+            displayArticles(articles, allGrid);
+        }
     } catch (error) {
-        console.error('Error loading articles:', error);
+        console.error('Failed to load articles:', error);
     }
 }
 
-function displayArticles(articles) {
-    const grid = document.getElementById('articles-grid');
-    if (!grid) return;
-    
-    grid.innerHTML = articles.map(article => `
+function displayArticles(articles, container) {
+    container.innerHTML = articles.map(article => `
         <article class="article-card">
-            <h4>${article.title}</h4>
+            <h4>
+                <a href="article.html?id=${article.id}">${article.title}</a>
+            </h4>
             <p class="date">${article.date}</p>
             <p>${article.excerpt}</p>
             <span class="category">${article.category}</span>
@@ -26,7 +32,4 @@ function displayArticles(articles) {
     `).join('');
 }
 
-// Initialize if the grid element exists (Home Page)
-if (document.getElementById('articles-grid')) {
-    loadArticles();
-}
+loadArticles();
