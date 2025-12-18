@@ -1,10 +1,14 @@
 async function loadArticles() {
     try {
         const response = await fetch('data/articles.json');
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
         const articles = await response.json();
+        // Display the latest 3 articles
         displayArticles(articles.slice(0, 3));
     } catch (error) {
-        console.error('加载失败:', error);
+        console.error('Error loading articles:', error);
     }
 }
 
@@ -22,6 +26,7 @@ function displayArticles(articles) {
     `).join('');
 }
 
+// Initialize if the grid element exists (Home Page)
 if (document.getElementById('articles-grid')) {
     loadArticles();
 }
